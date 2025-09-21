@@ -16,22 +16,22 @@ namespace ContactManger.Models
         public string Description { get; set; } = " ";
 
 
-        public ContactDetail() { } //default constructor
-        public ContactDetail( string type , string description) //parameterized constructor
+        protected  ContactDetail() { } //default constructor
+        protected ContactDetail( string type , string description) //parameterized constructor
         {
-            Type = type;
-            Description = description;
+            Type = type?? "other";
+            Description = description ?? string.Empty; // to avoid null reference exception
         }
 
         public abstract string GetFullDetails(); //abstract method implementation in derived classes
 
-        public virtual string editDetails(string type , string description) //virtual method can be overridden in derived classes
-        {
-            Type = type;
-            Description = description;
-            return "Details updated successfully";
+        //public virtual string editDetails(string type , string description) //virtual method can be overridden in derived classes
+        //{
+        //    Type = type;
+        //    Description = description;
+        //    return "Details updated successfully";
 
-        }
+        //}
 
 
 

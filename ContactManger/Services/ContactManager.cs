@@ -10,23 +10,32 @@ namespace ContactManger.Services
     public class ContactManager
     {
 
-        private List<User> _user = new List<User>();
-        public int Count => _user.Count;
+        private readonly List<User> _users = new List<User>();
 
-        //public void AddUser(User user)
-        //{
-        //    _user.Add(user);
-        //}
+        public int Count => _users.Count;
 
-        public void AddUser(User u) => _user.Add(u); //expression body definition
-
-        public void DeleteUser(int id)
+        public void AddUser(User u)
         {
-            var user = _user.FirstOrDefault(u => u.Id == id);
-            if (user != null)
-                _user.Remove(user);
+            if (u == null) throw new System.ArgumentNullException(nameof(u));
+            _users.Add(u);
         }
-        public IEnumerable<User> GetUsers() => _user; //expression body definition  
-        public IEnumerable<User> SearchUsers(string term) => _user.Where(u => u.matches(term)); //expression body definition
+
+        public IEnumerable<User> GetAll() => _users.ToList();
+
+        public User? GetById(int id) => _users.FirstOrDefault(x => x.Id == id);
+
+        // Search delegates to User.Matches
+        public IEnumerable<User> Search(string query)
+        {
+            if (string.IsNullOrWhiteSpace(query)) return Enumerable.Empty<User>();
+            return _users.Where(u => u.Matches(query));
+        }
+
+        public bool DeleteUser(int id)
+        {
+            var u = GetById(id);
+            if (u == null) return false;
+            return _users.Remove(u);
+        }
     }
 }
